@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Scientific Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="calculator-shell">
+        <!-- Top Hard Cover / Solar Panel Strip -->
+        <div class="calc-top-strip">
+            <div class="solar-panel">
+                <div></div><div></div><div></div>
+            </div>
+            <div class="brand-title">CASI-TECH <span class="model-sub">FX-991ES PLUS</span></div>
+        </div>
+
+        <!-- Main Calculator Body -->
+        <div class="calculator-body" id="calcBody">
+            
+            <!-- Power & Light Control Bar -->
+            <div class="control-bar">
+                <button class="ctrl-btn power-btn" id="powerBtn" onclick="togglePower()" title="On/Off">ON / OFF</button>
+                <button class="ctrl-btn light-btn" id="lightToggleBtn" onclick="toggleLight()" title="Backlight">💡 LIGHT</button>
+            </div>
+
+            <!-- LCD Screen Panel with Backlight Support -->
+            <div class="screen-panel" id="screenPanel">
+                <div class="screen-indicators">
+                    <span id="powerIndicator" class="indicator active-ind">M-ON</span>
+                    <span id="degIndicator">DEG</span>
+                </div>
+                <div class="history-screen" id="historyScreen"></div>
+                <div class="main-screen" id="mainScreen">0</div>
+            </div>
+
+            <!-- Keypad Grid Layout -->
+            <div class="keypad" id="keypad">
+                <!-- Row 1: Scientific Functions -->
+                <button class="btn fn" onclick="appendValue('sin(')">sin</button>
+                <button class="btn fn" onclick="appendValue('cos(')">cos</button>
+                <button class="btn fn" onclick="appendValue('tan(')">tan</button>
+                <button class="btn action" onclick="clearScreen()">AC</button>
+                <button class="btn action" onclick="deleteChar()">DEL</button>
+
+                <!-- Row 2 -->
+                <button class="btn fn" onclick="appendValue('log(')">log</button>
+                <button class="btn fn" onclick="appendValue('ln(')">ln</button>
+                <button class="btn fn" onclick="appendValue('sqrt(')">√</button>
+                <button class="btn fn" onclick="appendValue('**2')">x²</button>
+                <button class="btn operator" onclick="appendValue('/')">÷</button>
+
+                <!-- Row 3 -->
+                <button class="btn num" onclick="appendValue('7')">7</button>
+                <button class="btn num" onclick="appendValue('8')">8</button>
+                <button class="btn num" onclick="appendValue('9')">9</button>
+                <button class="btn fn" onclick="appendValue('**')">x^y</button>
+                <button class="btn operator" onclick="appendValue('*')">×</button>
+
+                <!-- Row 4 -->
+                <button class="btn num" onclick="appendValue('4')">4</button>
+                <button class="btn num" onclick="appendValue('5')">5</button>
+                <button class="btn num" onclick="appendValue('6')">6</button>
+                <button class="btn fn" onclick="appendValue('(')">(</button>
+                <button class="btn operator" onclick="appendValue('-')">-</button>
+
+                <!-- Row 5 -->
+                <button class="btn num" onclick="appendValue('1')">1</button>
+                <button class="btn num" onclick="appendValue('2')">2</button>
+                <button class="btn num" onclick="appendValue('3')">3</button>
+                <button class="btn fn" onclick="appendValue(')')">)</button>
+                <button class="btn operator" onclick="appendValue('+')">+</button>
+
+                <!-- Row 6: Bottom -->
+                <button class="btn num" onclick="appendValue('0')">0</button>
+                <button class="btn num" onclick="appendValue('.')">.</button>
+                <button class="btn fn" onclick="appendValue('Math.PI')">π</button>
+                <button class="btn equal" onclick="calculateResult()">=</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
